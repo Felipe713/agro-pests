@@ -1,0 +1,48 @@
+
+---
+
+### 🧹 `.gitignore`
+```gitignore
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.env
+.venv
+venv/
+ENV/
+env/
+pip-log.txt
+*.log
+
+# --- VS Code ---
+.vscode/
+.history/
+*.code-workspace
+
+# --- Jupyter Notebooks ---
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# --- Datasets y modelos pesados ---
+data/raw/
+data/pests/
+data/split/
+*.zip
+*.tar.gz
+*.pth
+*.pt
+*.h5
+
+# --- DevContainer y Docker ---
+*.devcontainer/devcontainer.lock
+*.devcontainer/Dockerfile.backup
+*.devcontainer/docker-compose.override.yml
+docker-compose.override.yml
+
+# --- Sistema ---
+.DS_Store
+Thumbs.db
