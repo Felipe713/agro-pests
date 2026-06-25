@@ -1,10 +1,11 @@
 import sys, torch
 from PIL import Image
-from torchvision import transforms, models
+from torchvision import models
 from torch import nn
 import torch.nn.functional as F
 
-MODEL_PATH = "models/resnet18.pth"
+from config import MODEL_PATH
+from image_transforms import get_eval_transforms
 
 def load_model():
     ckpt = torch.load(MODEL_PATH, map_location="cpu")
@@ -16,11 +17,7 @@ def load_model():
     return model, classes
 
 def preprocess(img_path):
-    t = transforms.Compose([
-        transforms.Resize((224,224)),
-        transforms.ToTensor(),
-        transforms.Normalize([0.485,0.456,0.406],[0.229,0.224,0.225])
-    ])
+    t = get_eval_transforms()
     img = Image.open(img_path).convert("RGB")
     return t(img).unsqueeze(0)
 
