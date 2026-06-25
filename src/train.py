@@ -1,12 +1,13 @@
 # src/train.py
 import os, time, torch
 from torch import nn, optim
-from torchvision import models, transforms, datasets
+from torchvision import models, datasets
 from torch.utils.data import DataLoader
 from tqdm import tqdm
 
-DATA_DIR = "data/split"
-MODEL_DIR = "models"
+from config import DATA_DIR, MODEL_DIR, MODEL_PATH
+from image_transforms import get_eval_transforms, get_train_transforms
+
 BATCH = int(os.environ.get("BATCH", "32"))
 EPOCHS = int(os.environ.get("EPOCHS", "3"))
 LR = float(os.environ.get("LR", "1e-3"))
@@ -16,20 +17,8 @@ PIN_MEMORY = bool(int(os.environ.get("PIN_MEMORY", "0")))  # 0/1
 
 
 def get_loaders():
-    mean = [0.485, 0.456, 0.406]
-    std  = [0.229, 0.224, 0.225]
-    train_t = transforms.Compose([
-        transforms.Resize((224,224)),
-        transforms.RandomHorizontalFlip(),
-        transforms.RandomResizedCrop(224, scale=(0.8,1.0)),
-        transforms.ToTensor(),
-        transforms.Normalize(mean, std)
-    ])
-    eval_t = transforms.Compose([
-        transforms.Resize((224,224)),
-        transforms.ToTensor(),
-        transforms.Normalize(mean, std)
-    ])
+    train_t = get_train_transforms()
+    eval_t = get_eval_transforms()
     train_ds = datasets.ImageFolder(os.path.join(DATA_DIR, "train"), transform=train_t)
     val_ds   = datasets.ImageFolder(os.path.join(DATA_DIR, "val"),   transform=eval_t)
     train_ld = DataLoader(
@@ -73,7 +62,7 @@ def main():
     criterion = nn.CrossEntropyLoss()
     optimizer = optim.AdamW(model.parameters(), lr=LR)
 
-    best_acc, best_path = 0.0, os.path.join(MODEL_DIR, "resnet18.pth")
+    best_acc, best_path = 0.0, MODEL_PATH
     for epoch_idx in range(1, EPOCHS+1):
         t0 = time.time()
         tr_loss, tr_acc = epoch(model, train_ld, criterion, optimizer)
