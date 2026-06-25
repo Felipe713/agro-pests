@@ -16,6 +16,7 @@ agro-pests/
 │   ├── download_data.py       # Descarga y organiza los datos desde Kaggle
 │   ├── split_data.py          # Crea las divisiones train / val / test
 │   ├── train.py               # Entrenamiento del modelo
+│   ├── evaluate.py            # Evaluación final sobre test
 │   └── predict.py             # Predicción con el modelo guardado
 ├── AgroPests_MiniProyecto.ipynb  # Notebook principal con todo el flujo
 ├── requirements.txt
@@ -34,7 +35,7 @@ Todas las imágenes fueron redimensionadas a un máximo de **300×300 px** para 
 3. **División del dataset** en train / val / test (70 / 15 / 15)  
 4. **Entrenamiento** con ResNet-18 (Transfer Learning)  
 5. **Guardado del modelo entrenado**  
-6. **Evaluación y predicción de ejemplo**
+6. **Evaluación final sobre test y predicción de ejemplo**
 ## 🚀 Ejecución Rápida
 ### En el DevContainer (recomendado)
 1. Abre la carpeta del proyecto en VS Code.  
@@ -45,8 +46,11 @@ Todas las imágenes fueron redimensionadas a un máximo de **300×300 px** para 
 python src/download_data.py     # Descarga y organiza los datos  
 python src/split_data.py        # Divide el dataset  
 WORKERS=0 BATCH=16 EPOCHS=3 python src/train.py  # Entrena el modelo  
+python src/evaluate.py          # Evalúa el modelo en test
 python src/predict.py "data/split/test/wasp/wasp (671).jpg"  # Prueba una imagen  
 ```
+
+`train.py` usa los conjuntos `train` y `val` durante el entrenamiento. `evaluate.py` usa `test` para la evaluación final; este conjunto no debería usarse para tomar decisiones durante el entrenamiento.
 
 ### O bien, usa el Notebook
 Abre y ejecuta **`AgroPests_MiniProyecto.ipynb`** celda por celda (Shift + Enter).  
