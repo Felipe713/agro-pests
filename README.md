@@ -3,6 +3,7 @@ Proyecto de **Machine Learning aplicado al sector agrícola**, que utiliza el da
 ## 🌱 Objetivo
 Desarrollar un flujo completo de aprendizaje automático para reconocer 12 tipos de plagas a partir de imágenes, aplicando **Transfer Learning** con la red **ResNet-18** preentrenada en ImageNet.
 ## ⚙️ Estructura del Proyecto
+```text
 agro-pests/
 ├── .devcontainer/             # Configuración del entorno Docker + VS Code
 ├── data/
@@ -19,6 +20,10 @@ agro-pests/
 ├── AgroPests_MiniProyecto.ipynb  # Notebook principal con todo el flujo
 ├── requirements.txt
 └── README.md
+```
+
+> **Nota:** la carpeta `models/` y el archivo `models/resnet18.pth` se generan localmente al entrenar el modelo. No se suben al repositorio porque son artefactos pesados.
+
 ## 🧠 Dataset
 **Fuente:** [Kaggle – Agricultural Pests Image Dataset](https://www.kaggle.com/datasets/vencerlanz09/agricultural-pests-image-dataset)  
 Contiene 12 clases de plagas, entre ellas: `ants`, `bees`, `beetle`, `caterpillar`, `earwig`, `earthworms`, `grasshopper`, `moth`, `slug`, `snail`, `wasp`, `weevil`.  
@@ -35,10 +40,14 @@ Todas las imágenes fueron redimensionadas a un máximo de **300×300 px** para 
 1. Abre la carpeta del proyecto en VS Code.  
 2. El contenedor se iniciará automáticamente con todas las dependencias.  
 3. Ejecuta los siguientes comandos en la terminal:
+
+```bash
 python src/download_data.py     # Descarga y organiza los datos  
 python src/split_data.py        # Divide el dataset  
 WORKERS=0 BATCH=16 EPOCHS=3 python src/train.py  # Entrena el modelo  
 python src/predict.py "data/split/test/wasp/wasp (671).jpg"  # Prueba una imagen  
+```
+
 ### O bien, usa el Notebook
 Abre y ejecuta **`AgroPests_MiniProyecto.ipynb`** celda por celda (Shift + Enter).  
 Incluye gráficos, ejemplos y explicaciones paso a paso.
@@ -48,10 +57,16 @@ Incluye gráficos, ejemplos y explicaciones paso a paso.
 - tqdm, scikit-learn, pillow, matplotlib  
 - kaggle, ipykernel  
 Instalación general:
+
+```bash
 pip install -r requirements.txt
+```
+
 ## 📊 Resultados
 Tras 3 épocas de entrenamiento, el modelo logra una **exactitud de validación ≈ 65 %**, con capacidad de identificar correctamente clases como *wasp*, *ants* o *grasshopper* en las predicciones Top-1 y Top-5.  
 Ejemplo de salida:
+
+```text
 📄 Imagen: data/split/test/wasp/wasp (671).jpg  
 ✅ Predicción: wasp  
 🔝 Top-5:  
@@ -60,10 +75,11 @@ Ejemplo de salida:
   - bees: 0.000  
   - beetle: 0.000  
   - weevil: 0.000  
+```
+
 ## 🧾 Licencia
 Dataset con licencia de uso académico bajo los términos de Kaggle.  
 El código fuente se distribuye bajo licencia **MIT**.
 ## ✍️ Autor
 **Felipe Valenzuela P.**  
 Ingeniero Agrónomo y Analista Programador  
-
